@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Siya Munjal | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+
+--bg:#08111f;
+--card:#101d32;
+--text:#ffffff;
+--accent:#00d9ff;
+--gray:#c8d3df;
+--shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+body{
+
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+
+}
+
+/* Animated Background */
+
+body::before{
+
+content:"";
+position:fixed;
+width:600px;
+height:600px;
+background:#00d9ff33;
+filter:blur(180px);
+
+top:-200px;
+left:-150px;
+
+z-index:-1;
+
+animation:move1 8s infinite alternate;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:500px;
+height:500px;
+
+background:#6d5dfc33;
+
+bottom:-180px;
+right:-150px;
+
+filter:blur(180px);
+
+z-index:-1;
+
+animation:move2 10s infinite alternate;
+
+}
+
+@keyframes move1{
+
+to{
+
+transform:translate(100px,120px);
+
+}
+
+}
+
+@keyframes move2{
+
+to{
+
+transform:translate(-100px,-100px);
+
+}
+
+}
+
+header{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+
+padding:20px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:rgba(0,0,0,.25);
+
+backdrop-filter:blur(20px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:var(--accent);
+
+}
+
+nav{
+
+display:flex;
+
+gap:28px;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+color:white;
+
+transition:.3s;
+
+font-weight:500;
+
+}
+
+nav a:hover{
+
+color:var(--accent);
+
+}
+
+.dark-btn{
+
+cursor:pointer;
+
+font-size:22px;
+
+color:var(--accent);
+
+}
+
+section{
+
+padding:110px 8%;
+
+}
+
+.hero{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+min-height:100vh;
+
+flex-wrap:wrap;
+
+}
+
+.hero-left{
+
+max-width:600px;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+margin-bottom:10px;
+
+}
+
+.hero span{
+
+color:var(--accent);
+
+}
+
+#typing{
+
+font-size:30px;
+
+margin:15px 0;
+
+color:#90eaff;
+
+height:40px;
+
+}
+
+.hero p{
+
+line-height:1.8;
+
+color:var(--gray);
+
+margin:25px 0;
+
+}
+
+.buttons{
+
+display:flex;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.btn{
+
+padding:14px 32px;
+
+border-radius:30px;
+
+background:var(--accent);
+
+text-decoration:none;
+
+font-weight:600;
+
+color:black;
+
+transition:.35s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 0 25px var(--accent);
+
+}
+
+.btn2{
+
+background:transparent;
+
+border:2px solid var(--accent);
+
+color:white;
+
+}
+
+.hero-right{
+
+position:relative;
+
+}
+
+.hero-right img{
+
+width:340px;
+
+height:340px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+border:6px solid var(--accent);
+
+box-shadow:0 0 50px var(--accent);
+
+animation:float 4s infinite ease-in-out;
+
+}
+
+@keyframes float{
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+}
+
+.title{
+
+text-align:center;
+
+font-size:40px;
+
+margin-bottom:60px;
+
+color:var(--accent);
+
+}
+
+.about{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:40px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.06);
+
+backdrop-filter:blur(15px);
+
+padding:35px;
+
+border-radius:18px;
+
+box-shadow:var(--shadow);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.about p{
+
+line-height:1.8;
+
+color:var(--gray);
+
+}
+
+.info{
+
+display:grid;
+
+gap:18px;
+
+}
+
+.info div{
+
+display:flex;
+
+justify-content:space-between;
+
+border-bottom:1px solid rgba(255,255,255,.1);
+
+padding-bottom:10px;
+
+}
+
+.skills{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:25px;
+
+}
+
+.skill{
+
+margin-bottom:22px;
+
+}
+
+.skill h4{
+
+margin-bottom:8px;
+
+}
+
+.bar{
+
+height:12px;
+
+background:#24334e;
+
+border-radius:50px;
+
+overflow:hidden;
+
+}
+
+.progress{
+
+height:100%;
+
+background:linear-gradient(90deg,#00d9ff,#3cff9f);
+
+width:0;
+
+transition:2s;
+
+}
+
+.projects{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:30px;
+
+}
+
+.project{
+
+background:rgba(255,255,255,.05);
+
+padding:30px;
+
+border-radius:18px;
+
+transition:.4s;
+
+box-shadow:var(--shadow);
+
+}
+
+.project:hover{
+
+transform:translateY(-12px);
+
+}
+
+.project i{
+
+font-size:42px;
+
+color:var(--accent);
+
+margin-bottom:20px;
+
+}
+
+.project p{
+
+color:var(--gray);
+
+line-height:1.8;
+
+margin:20px 0;
+
+}
+
+.project a{
+
+color:var(--accent);
+
+text-decoration:none;
+
+}
+
+.timeline{
+
+position:relative;
+
+padding-left:30px;
+
+}
+
+.timeline::before{
+
+content:"";
+
+position:absolute;
+
+left:8px;
+
+top:0;
+
+width:3px;
+
+height:100%;
+
+background:var(--accent);
+
+}
+
+.timeline-item{
+
+margin-bottom:40px;
+
+position:relative;
+
+}
+
+.timeline-item::before{
+
+content:"";
+
+position:absolute;
+
+left:-30px;
+
+top:6px;
+
+width:18px;
+
+height:18px;
+
+background:var(--accent);
+
+border-radius:50%;
+
+}
+
+.timeline-item h3{
+
+margin-bottom:8px;
+
+}
+
+.timeline-item p{
+
+color:var(--gray);
+
+line-height:1.7;
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+gap:20px;
+
+margin-top:50px;
+
+}
+
+.stat{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:18px;
+
+text-align:center;
+
+}
+
+.stat h1{
+
+font-size:42px;
+
+color:var(--accent);
+
+}
+
+.contact{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:30px;
+
+}
+
+.contact-card{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:18px;
+
+box-shadow:var(--shadow);
+
+}
+
+.contact-card p{
+
+margin:15px 0;
+
+color:var(--gray);
+
+}
+
+.contact-card i{
+
+color:var(--accent);
+
+margin-right:10px;
+
+}
+
+.contact-form{
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+.contact-form input,
+.contact-form textarea{
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:10px;
+
+background:#182741;
+
+color:white;
+
+font-size:15px;
+
+}
+
+.contact-form textarea{
+
+resize:none;
+height:170px;
+
+}
+
+.contact-form button{
+
+padding:15px;
+
+border:none;
+
+border-radius:30px;
+
+background:var(--accent);
+
+font-size:17px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.contact-form button:hover{
+
+transform:scale(1.04);
+
+}
+
+footer{
+
+padding:35px;
+
+text-align:center;
+
+background:#050b18;
+
+margin-top:80px;
+
+}
+
+.social{
+
+margin-top:20px;
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+}
+
+.social a{
+
+width:50px;
+
+height:50px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:#16233d;
+
+color:white;
+
+text-decoration:none;
+
+font-size:22px;
+
+transition:.3s;
+
+}
+
+.social a:hover{
+
+background:var(--accent);
+
+color:black;
+
+transform:translateY(-8px);
+
+}
+
+#topBtn{
+
+position:fixed;
+
+bottom:25px;
+
+right:25px;
+
+width:50px;
+
+height:50px;
+
+border:none;
+
+border-radius:50%;
+
+background:var(--accent);
+
+font-size:20px;
+
+cursor:pointer;
+
+display:none;
+
+}
+
+@media(max-width:900px){
+
+.hero{
+
+flex-direction:column-reverse;
+
+text-align:center;
+
+gap:40px;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.about{
+
+grid-template-columns:1fr;
+
+}
+
+.hero-right img{
+
+width:260px;
+height:260px;
+
+}
+
+header{
+
+padding:18px;
+
+}
+
+nav{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Siya.</div>
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+<div class="dark-btn">
+<i class="fas fa-moon"></i>
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-left">
+
+<h1>Hello, I'm <span>Siya Munjal</span> 👋</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+
+Computer Science Engineering student at Chitkara University.
+
+Passionate about Web Development, Java, JavaScript,
+Machine Learning, Problem Solving and Open Source.
+
+Currently looking for Internship opportunities.
+
+</p>
+
+<div class="buttons">
+
+<a href="#" class="btn">Download Resume</a>
+
+<a href="#contact" class="btn btn2">Hire Me</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<img src="image.jpg.png" alt="Profile">
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="about">
+
+<div class="card">
+
+<p>
+
+I'm a passionate Computer Science Engineering student
+who enjoys creating beautiful websites, solving coding
+problems and learning modern technologies.
+
+I love Java, JavaScript, Machine Learning and Full Stack Development.
+
+</p>
+
+</div>
+
+<div class="card info">
+
+<div>
+<strong>Name</strong>
+<span>Siya Munjal</span>
+</div>
+
+<div>
+<strong>University</strong>
+<span>Chitkara University</span>
+</div>
+
+<div>
+<strong>Degree</strong>
+<span>B.E. CSE</span>
+</div>
+
+<div>
+<strong>Email</strong>
+<span>siyamunjal0@gmail.com</span>
+</div>
+
+<div>
+<strong>Location</strong>
+<span>Punjab, India</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title">Technical Skills</h2>
+
+<div class="skills">
+
+<div class="card">
+
+<div class="skill">
+
+<h4>HTML</h4>
+
+<div class="bar">
+<div class="progress" style="width:95%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<h4>CSS</h4>
+
+<div class="bar">
+<div class="progress" style="width:90%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<h4>JavaScript</h4>
+
+<div class="bar">
+<div class="progress" style="width:85%"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="skill">
+
+<h4>Java</h4>
+
+<div class="bar">
+<div class="progress" style="width:92%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<h4>Python</h4>
+
+<div class="bar">
+<div class="progress" style="width:80%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<h4>SQL</h4>
+
+<div class="bar">
+<div class="progress" style="width:85%"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="education">
+
+<h2 class="title">Education</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>B.E. Computer Science Engineering</h3>
+
+<p>
+
+Chitkara University (2024–2028)
+
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>Class XII</h3>
+
+<p>
+
+Completed Higher Secondary Education with excellent academic performance.
+
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>Class X</h3>
+
+<p>
+
+Completed Secondary Education with strong fundamentals.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title">Projects</h2>
+
+<div class="projects">
+
+<div class="project">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h3>Portfolio Website</h3>
+
+<p>
+
+Responsive portfolio developed using HTML, CSS and JavaScript.
+
+</p>
+
+<a href="#">View Project →</a>
+
+</div>
+
+<div class="project">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h3>Student Management System</h3>
+
+<p>
+
+Java application for student record management using OOP concepts.
+
+</p>
+
+<a href="#">View Project →</a>
+
+</div>
+
+<div class="project">
+
+<i class="fa-solid fa-brain"></i>
+
+<h3>Machine Learning Project</h3>
+
+<p>
+
+Prediction model built using Python and Scikit-Learn.
+
+</p>
+
+<a href="#">View Project →</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+<h2 class="title">Contact Me</h2>
+
+<div class="contact">
+
+<div class="contact-card">
+
+<h3>Let's Connect 🚀</h3>
+
+<p><i class="fa-solid fa-envelope"></i> siyamunjal0@gmail.com</p>
+
+<p><i class="fa-brands fa-github"></i> github.com/siyamunjal0808</p>
+
+<p><i class="fa-brands fa-linkedin"></i> linkedin.com/siya-munjal-b47586376/</p>
+
+<p><i class="fa-solid fa-location-dot"></i> Punjab, India</p>
+
+</div>
+
+<form class="contact-form">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<textarea placeholder="Write your message..."></textarea>
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section>
+
+<h2 class="title">Achievements</h2>
+
+<div class="stats">
+
+<div class="stat">
+
+<h1 class="counter" data-target="15">0</h1>
+
+<p>Projects</p>
+
+</div>
+
+<div class="stat">
+
+<h1 class="counter" data-target="250">0</h1>
+
+<p>DSA Problems</p>
+
+</div>
+
+<div class="stat">
+
+<h1 class="counter" data-target="8">0</h1>
+
+<p>Certificates</p>
+
+</div>
+
+<div class="stat">
+
+<h1 class="counter" data-target="5">0</h1>
+
+<p>Technologies</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<h3>Siya Munjal</h3>
+
+<p>
+
+Designed & Developed using ❤️ HTML, CSS & JavaScript
+
+</p>
+
+<div class="social">
+
+<a href="https://github.com/siyaamunjal08"><i class="fab fa-github"></i></a>
+
+<a href="#"><i class="fab fa-linkedin"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-twitter"></i></a>
+
+</div>
+
+<p style="margin-top:25px;">
+
+© 2026 Siya Munjal. All Rights Reserved.
+
+</p>
+
+</footer>
+
+<button id="topBtn">
+
+<i class="fas fa-arrow-up"></i>
+
+</button>
+
+<script>
+
+/* ================= Typing Effect ================= */
+
+const words=[
+"Computer Science Student",
+"Java Developer",
+"Web Developer",
+"Machine Learning Enthusiast",
+"Problem Solver"
+];
+
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+
+const typing=document.getElementById("typing");
+
+function type(){
+
+const current=words[wordIndex];
+
+if(!deleting){
+
+typing.textContent=current.substring(0,charIndex++);
+
+if(charIndex>current.length){
+
+deleting=true;
+
+setTimeout(type,1200);
+
+return;
+
+}
+
+}else{
+
+typing.textContent=current.substring(0,charIndex--);
+
+if(charIndex===0){
+
+deleting=false;
+
+wordIndex=(wordIndex+1)%words.length;
+
+}
+
+}
+
+setTimeout(type,deleting?60:120);
+
+}
+
+type();
+
+/* ================= Counter ================= */
+
+const counters=document.querySelectorAll(".counter");
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+const counter=entry.target;
+
+const target=+counter.dataset.target;
+
+let count=0;
+
+const speed=target/100;
+
+const update=()=>{
+
+count+=speed;
+
+if(count<target){
+
+counter.innerText=Math.ceil(count);
+
+requestAnimationFrame(update);
+
+}else{
+
+counter.innerText=target;
+
+}
+
+}
+
+update();
+
+observer.unobserve(counter);
+
+}
+
+});
+
+});
+
+counters.forEach(c=>observer.observe(c));
+
+/* ================= Scroll Button ================= */
+
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>300){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+});
+
+topBtn.onclick=()=>{
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+};
+
+/* ================= Dark / Light Mode ================= */
+
+const darkBtn=document.querySelector(".dark-btn");
+
+let dark=true;
+
+darkBtn.onclick=()=>{
+
+dark=!dark;
+
+if(dark){
+
+document.documentElement.style.setProperty('--bg','#08111f');
+document.documentElement.style.setProperty('--card','#101d32');
+document.documentElement.style.setProperty('--text','#ffffff');
+
+darkBtn.innerHTML='<i class="fas fa-moon"></i>';
+
+}else{
+
+document.documentElement.style.setProperty('--bg','#f6f7fb');
+document.documentElement.style.setProperty('--card','#ffffff');
+document.documentElement.style.setProperty('--text','#111111');
+
+darkBtn.innerHTML='<i class="fas fa-sun"></i>';
+
+}
+
+};
+
+/* ================= Scroll Reveal ================= */
+
+const reveal=document.querySelectorAll("section");
+
+const revealObserver=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.animate([
+
+{
+
+opacity:0,
+
+transform:"translateY(60px)"
+
+},
+
+{
+
+opacity:1,
+
+transform:"translateY(0)"
+
+}
+
+],{
+
+duration:700,
+
+fill:"forwards"
+
+});
+
+}
+
+});
+
+});
+
+reveal.forEach(sec=>{
+
+sec.style.opacity=0;
+
+revealObserver.observe(sec);
+
+});
+
+/* ================= Contact Form ================= */
+
+
+document.querySelector(".contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = this.querySelector('input[type="text"]').value.trim();
+    const email = this.querySelector('input[type="email"]').value.trim();
+    const message = this.querySelector("textarea").value.trim();
+
+    // Email Regex Pattern
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (name === "") {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    if (message === "") {
+        alert("Please enter your message.");
+        return;
+    }
+
+    alert("Thank you! Your message has been received.");
+
+    this.reset();
+});
+
+
+
+</script>
+
+</body>
+
+</html>
