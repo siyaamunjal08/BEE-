@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Feedback Form</title>
+<style>
+    .container{
+        width: 500px;
+        margin: 40px auto;
+        background:white;
+        padding:20px;
+        border:2px solid black;
+    }
+
+    label{
+        display:block;
+        margin-top:15px;
+        font-weight:bold;
+    }
+
+    input,
+    select,
+    textarea{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        /* box-sizing:border-box; */
+    }
+
+    textarea{
+        height:90px;
+        resize:none;
+    }
+
+    .error{
+        color:red;
+        font-size:14px;
+        display:block;
+        margin-top:3px;
+        height:18px;
+    }
+
+    .btns{
+        margin-top:20px;
+    }
+
+    button{
+        padding:10px 18px;
+        margin-right:10px;
+    }
+
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Student Feedback Form</h2>
+
+   <form id="feedbackForm">
+
+  <label>Student Name</label>
+  <input type="text" id="name">
+  <div class="error" id="nameError"></div>
+
+  <label>Email</label>
+  <input type="text" id="email">
+  <div class="error" id="emailError"></div>
+
+    <label>Course</label>
+    <select id="course"> 
+    <option value="">Select Course</option>
+    <option>Python</option>
+    <option>Java</option>
+    <option>JavaScript</option>
+    <option>C++</option>
+    </select>
+    <div class="error" id="courseError"></div>
+
+    <label>Feedback</label>
+    <textarea id="feedback"></textarea>
+    <div class="error" id="feedbackError"></div>
+
+    <div class="buttons">
+    <button type="submit">Submit Feedback</button>
+    <button type="button" onclick="removeLocal()" id="deleteBtn">Delete Stored Data</button>
+    </div>
+
+</form>
+
+    <h2>Stored Feedback</h2>
+
+    <div id="output"></div>
+
+    </div>
+
+
+</div>
+
+<script>
+    const form = document.getElementById("feedbackForm");
+
+    const output = document.getElementById("output");
+
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const course = document.getElementById("course");
+    const feedback = document.getElementById("feedback");
+
+    const deleteBtn = document.getElementById("deleteBtn");
+
+    const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        let valid = true;
+
+            const nameValue = name.value.trim();
+            const emailValue = email.value.trim();
+            const courseValue = course.value;
+            const feedbackValue = feedback.value.trim();
+
+        if(nameValue.length<3){
+            document.getElementById("nameError").innerHTML="Name must contain at least 3 characters";
+            valid=false;
+        }else{
+            document.getElementById("nameError").innerHTML="";
+        }
+        if(!emailPattern.test(emailValue)){
+            document.getElementById("emailError").innerHTML="Enter a valid email";
+            valid=false;
+        }else{
+            document.getElementById("emailError").innerHTML="";
+        }
+        if(courseValue === ""){
+            document.getElementById("courseError").textContent = "Please select a course";
+            valid = false;
+        }else{
+            document.getElementById("courseError").textContent = "";
+        }
+        if(feedbackValue === ""){
+            document.getElementById("feedbackError").textContent ="Please enter feedback";
+            valid = false;
+        }else{
+            document.getElementById("feedbackError").textContent ="";
+
+        }
+        if(valid){
+            alert("Feedback Submitted Successfully!");
+            saveLocal();
+            showData();
+            saveSession();
+            showSession();
+            form.reset();
+
+        }
+    });
+
+    function saveLocal(){
+        const name=document.getElementById("name").value;
+        const email=document.getElementById("email").value;
+        const course=document.getElementById("course").value;
+        const feedback=document.getElementById("feedback").value;
+
+        localStorage.setItem("name",name);
+        localStorage.setItem("email",email);
+        localStorage.setItem("course",course);
+        localStorage.setItem("feedback",feedback);
+    }
+
+    function showData(){
+
+        const name=localStorage.getItem("name");
+        const email=localStorage.getItem("email");
+        const course=localStorage.getItem("course");
+        const feedback=localStorage.getItem("feedback");
+
+
+    if(name!=null){
+
+        output.innerHTML=
+
+        "<p><b>Name :</b> "+name+"</p>"+
+
+        "<p><b>Email :</b> "+email+"</p>"+
+
+        "<p><b>Course :</b> "+course+"</p>"+
+
+        "<p><b>Feedback :</b> "+feedback+"</p>";
+
+        }
+    }
+    // function removeLocal(){
+
+    //     localStorage.removeItem("name");
+    //     localStorage.removeItem("email");
+    //     localStorage.removeItem("course");
+    //     localStorage.removeItem("feedback");
+
+    //     output.innerHTML="";
+
+    // }
+
+    function removeLocal(){
+
+    localStorage.clear();
+
+    sessionStorage.clear();
+
+    output.innerHTML = "No feedback stored.";
+
+    document.getElementById("sessionUser").innerHTML = "";
+
+}
+
+    window.onload=function(){
+
+    showData();
+
+}
+
+function saveSession(){
+
+    const name = document.getElementById("name").value;
+
+    sessionStorage.setItem("currentUser", name);
+
+}
+
+function showSession(){
+
+    const user = sessionStorage.getItem("currentUser");
+
+    if(user != null){
+
+        document.getElementById("sessionUser").innerHTML =
+        "Current Session User: " + user;
+
+    }
+
+}
+
+    window.onload=function(){
+
+    showData();
+    showSession();
+
+}
+
+</script>
+
+
+</body>
+</html>
