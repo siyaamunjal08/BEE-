@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Exam Result</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f2f5fb;
+      color: #20283a;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(90%, 440px);
+      box-sizing: border-box;
+      padding: 32px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 12px 32px #26324a18;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #4358c7;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    #result {
+      min-height: 1.5em;
+      margin-top: 24px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Online Exam Result</h1>
+    <button id="checkButton" type="button">Check Result</button>
+    <p id="result" aria-live="polite">Your result will appear here.</p>
+  </main>
+
+  <script>
+    function calculateResult() {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+
+          resolve("Your result is ready! You scored 85 marks.");
+        }, 3000);
+      });
+    }
+
+    async function checkResult() {
+      const resultArea = document.getElementById("result");
+      const checkButton = document.getElementById("checkButton");
+
+      resultArea.textContent = "Calculating your result...";
+      checkButton.disabled = true;
+      const result = await calculateResult();
+      resultArea.textContent = result;
+
+      checkButton.disabled = false;
+    }
+
+    document
+      .getElementById("checkButton")
+      .addEventListener("click", checkResult);
+  </script>
+</body>
+</html>
