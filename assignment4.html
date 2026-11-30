@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Movie Ticket Booking</title>
+</head>
+<body>
+  <h1>Online Movie Ticket Booking System</h1>
+  <p>Open the browser console to see the booking results</p>
+
+  <script>
+    let seatsAvailable = true;
+
+    const booking = new Promise((resolve, reject) => {
+      console.log("Booking started. Checking seat availability...");
+
+      setTimeout(() => {
+        if (seatsAvailable) {
+          resolve("Seats are available.");
+        } else {
+          reject("No Seats Available.");
+        }
+      }, 1000);
+    });
+
+    booking
+      .then((result) => {
+        console.log("1. Check Seat Availability:", result);
+        return "Payment processed successfully.";
+      })
+      .then((result) => {
+        console.log("2. Process Payment:", result);
+        return "Booking confirmed successfully.";
+      })
+      .then((result) => {
+        console.log("3. Confirm Booking:", result);
+        return {
+          message: "Ticket generated successfully.",
+          movie: "Your selected movie",
+          seat: "A1"
+        };
+      })
+      .then((ticket) => {
+        console.log("4. Generate Ticket:", ticket);
+        return ticket;
+      })
+      .catch((error) => {
+        console.error("Booking failed:", error);
+      });
+  </script>
+</body>
+</html>
