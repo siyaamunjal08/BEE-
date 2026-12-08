@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f3f5f8;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.app-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid #e2e5e9;
+  border-radius: 14px;
+  background: #fff;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: #667085;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 20px;
+  color: #222;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.fetch-button {
+  background: #dcecff;
+}
+
+.add-button {
+  background: #dcf5e5;
+}
+
+.update-button {
+  background: #ffeadb;
+}
+
+.delete-button {
+  background: #ffe0e0;
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+.message {
+  margin: 18px 0;
+  font-weight: 600;
+}
+
+.success {
+  color: #16803c;
+}
+
+.error {
+  color: #c62828;
+}
+
+.info {
+  color: #53627a;
+}
+
+.product-list {
+  display: grid;
+  gap: 14px;
+}
+
+.product-card {
+  padding: 12px 0;
+  border-top: 1px solid #e2e5e9;
+}
+
+.product-card p {
+  line-height: 1.5;
+}
